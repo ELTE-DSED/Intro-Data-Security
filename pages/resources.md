@@ -49,8 +49,6 @@ Start the Jupyter environment with:
 jupyter lab
 ```
 
----
-
 ## Security & Robustness Toolkits
 
 The following open-source frameworks provide state-of-the-art implementations of attacks, defenses, verification techniques, and privacy-preserving primitives:
@@ -73,8 +71,6 @@ The following open-source frameworks provide state-of-the-art implementations of
 - **[Hugging Face Transformers](https://github.com/huggingface/transformers)**  
   The industry-standard library for loading, fine-tuning, and red-teaming open-source foundation models and generative AI systems.
 
----
-
 ## Foundational Books & Textbooks
 
 - **Adversarial Machine Learning**  
@@ -92,8 +88,6 @@ The following open-source frameworks provide state-of-the-art implementations of
 - **Deep Learning**  
   *Ian Goodfellow, Yoshua Bengio, and Aaron Courville* (MIT Press, 2016).  
   The definitive textbook covering representation learning, optimization dynamics, and deep neural network architectures.
-
----
 
 ## Seminal Research Papers
 
@@ -167,16 +161,11 @@ The following open-source frameworks provide state-of-the-art implementations of
   Formalizes indirect prompt injection as a fundamental threat vector where untrusted data sources hijack autonomous LLM application control flow.  
   [arXiv:2302.12173](https://arxiv.org/abs/2302.12173)
 
----
-
-
 ## Academic Integrity & Responsible Research
 
 The techniques examined in this course (adversarial attacks, backdoor injection, membership inference, and model extraction) are studied exclusively for vulnerability assessment, threat modeling, and defense engineering.
 
 Students are expected to submit original work for all laboratory exercises and projects. Understanding and explaining the algorithmic steps of your implementation is mandatory. When adapting published attack methods or referencing external implementations, provide explicit attribution and citations.
-
----
 
 ## Course Repository
 

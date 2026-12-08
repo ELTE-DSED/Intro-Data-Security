@@ -137,12 +137,15 @@ h1 /* .post-title */ {
     margin-bottom: $spacing-unit;
 
     h2 {
-		font-family: 'Titillium Web', sans-serif;
-	font-weight: 500;
-/*        font-size: 32px; */
+        font-family: 'Titillium Web', sans-serif;
+        font-weight: 500;
+        border-bottom: 2px solid $primary-color;
+        padding-bottom: 6px;
+        margin-top: 28px;
+        margin-bottom: 14px;
 
-        @include media-query($on-laptop) {
-/*            font-size: 28px; */
+        &:first-child {
+            margin-top: 0;
         }
     }
 
