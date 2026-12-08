@@ -50,7 +50,7 @@ jobs:
       - name: Check key pages were generated
         run: |
           missing=0
-          for page in index.html schedule/index.html labs/index.html resources/index.html 404.html _css/main.css; do
+          for page in index.html schedule/index.html labs/index.html resources/index.html 404.html assets/css/main.css; do
             if [ ! -f "_site/$page" ]; then
               echo "::error::Missing expected output: _site/$page"
               missing=1
@@ -93,7 +93,7 @@ jobs:
           # with overflow-x: auto so it scrolls sideways inside its box on narrow screens.
           if grep -q 'class="table-scroll"' _site/index.html \
              && grep -q 'table class="curriculum"' _site/index.html \
-             && grep -A 2 '\.table-scroll' _site/_css/main.css | grep -q 'overflow-x: auto'; then
+             && grep -A 2 '\.table-scroll' _site/assets/css/main.css | grep -q 'overflow-x: auto'; then
             echo "ok: curriculum table on home page is wrapped in a horizontally scrollable box"
           else
             echo "::error::the curriculum table is not wrapped in .table-scroll with overflow-x: auto; it will overflow narrow screens"

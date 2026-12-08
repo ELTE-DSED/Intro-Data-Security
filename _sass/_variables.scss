@@ -1,15 +1,20 @@
 @use "sass:color";
-@forward "user_vars";
-@use "user_vars" as *;
 
-$header-background-invert: 0%;
+// Site palette
+$primary-color:             #05386b;
+$header-color:              #05386b;
+$accent-color:              #5cdb95;
+$title-color:               #379683;
+$header-text-color:         #fff;
+$header-background-opacity: 0.5;
+$header-background-invert:  0%;
+$due-color:                 #8a6d3b;
 
-// Our variables
+// Typography & spacing
 $base-font-family: 'Open Sans', Helvetica, Arial, sans-serif;
 $base-font-size:   .95em;
 $small-font-size:  $base-font-size * 0.875;
 $base-line-height: 1.5;
-
 $spacing-unit:     30px;
 
 $text-color:       #111;
@@ -20,19 +25,11 @@ $grey-color:       #828282;
 $grey-color-light: color.adjust($grey-color, $lightness: 40%);
 $grey-color-dark:  color.adjust($grey-color, $lightness: -25%);
 
-// Width of the content area
+// Layout & breakpoints
 $content-width:    950px;
-
 $on-palm:          600px;
 $on-laptop:        950px;
 
-// Using media queries like this:
-// @include media-query($on-palm) {
-//     .wrapper {
-//         padding-right: $spacing-unit * 0.5;
-//         padding-left: $spacing-unit * 0.5;
-//     }
-// }
 @mixin media-query($device) {
     @media screen and (max-width: $device) {
         @content;

@@ -9,7 +9,7 @@
       <div class="header-brand">
           <div class="header-logo-cell">
             <a href="{{ site.baseurl }}/" aria-label="{{ site.course_name }}">
-              <img class="site-logo" src="{{ '/_images/logo.svg' | prepend: site.baseurl }}" alt="{{ site.schoolname }}">
+              <img class="site-logo" src="{{ '/assets/images/logo.svg' | prepend: site.baseurl }}" alt="{{ site.schoolname }}">
             </a>
           </div>
           <div class="header-title-cell">
@@ -40,18 +40,6 @@
 
   </div>
 
-  <div class="header-texture" style="background-image: url('{{ '/_images/pattern.png' | prepend: site.baseurl }}');"></div>
+  <div class="header-texture" style="background-image: url('{{ '/assets/images/pattern.png' | prepend: site.baseurl }}');"></div>
 
 </header>
-
-<script>
-  (function () {
-    var nav = document.querySelector('.site-nav');
-    var btn = nav && nav.querySelector('.menu-icon');
-    if (!nav || !btn) return;
-    btn.addEventListener('click', function () {
-      var open = nav.classList.toggle('is-open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-  })();
-</script>

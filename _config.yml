@@ -73,12 +73,6 @@ collections:
   announcements:
     output: false
 
-# _css and _images start with an underscore, so Jekyll ignores them by
-# default and must be told to publish them.
-include:
-  - _css
-  - _images
-
 # Keep the published site small: the lab notebooks and their assets stay on
 # GitHub (and are opened via Colab), so there is no need to copy them into
 # the built site.

@@ -1,0 +1,56 @@
+@use "variables" as *;
+
+.people-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+}
+
+.people-col {
+  flex: 1 1 240px;
+}
+
+.person-card {
+  text-align: left;
+  margin-bottom: 18px;
+
+  p {
+    margin: 4px 0 0;
+    font-size: 0.92em;
+    line-height: 1.35;
+    text-align: left;
+  }
+
+  p:first-of-type {
+    font-weight: 600;
+  }
+}
+
+.person-role {
+  color: $grey-color;
+  font-size: 0.85em;
+}
+
+.person-links {
+  font-size: 0.8em;
+
+  .sep {
+    color: $grey-color;
+    padding: 0 2px;
+  }
+}
+
+.image--cover.person-initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: $header-color;
+  color: $header-text-color;
+  font-size: 1.7em;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin: 0 0 8px;
+}

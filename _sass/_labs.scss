@@ -1,0 +1,83 @@
+@use "variables" as *;
+
+a.colab-badge {
+  display: inline-block;
+  vertical-align: middle;
+  line-height: 0;
+  margin-right: 12px;
+
+  img {
+    height: 20px;
+    width: auto;
+  }
+}
+
+a.lab-link {
+  display: inline-block;
+  vertical-align: middle;
+  font-size: 0.9em;
+  font-weight: 600;
+  color: $primary-color;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.lab-module {
+  margin-bottom: 40px;
+
+  h2 {
+    border-bottom: 2px solid $primary-color;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+  }
+}
+
+.lab-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lab-item {
+  border: 1px solid $grey-color-light;
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  background: #fff;
+
+  &:target {
+    border-color: $accent-color;
+    box-shadow: 0 0 0 3px rgba(92, 219, 149, 0.25);
+  }
+}
+
+.lab-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+
+  h3 {
+    margin: 0;
+    font-size: 1.05em;
+  }
+}
+
+.lab-date {
+  font-size: 0.8em;
+  color: $grey-color;
+  white-space: nowrap;
+}
+
+.lab-summary {
+  margin: 8px 0 10px;
+  color: $text-color;
+}
+
+.lab-buttons {
+  line-height: 1;
+}
