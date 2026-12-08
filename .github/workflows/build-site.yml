@@ -168,6 +168,26 @@ jobs:
             exit bad
           ' || failed=1
 
+          # Verify every TOC anchor on the home page resolves to a heading ID.
+          ruby -e '
+            html = File.read("_site/index.html")
+            toc = html[/<nav class="page-toc".*?<\/nav>/m] || ""
+            missing = toc.scan(/href="#([^"]+)"/).flatten.reject { |id| html.include?(%{id="#{id}"}) }
+            unless missing.empty?
+              puts "::error::Home TOC links to missing id(s): #{missing.join(", ")}"
+              exit 1
+            end
+            puts "ok: all home TOC anchors resolve"
+          ' || failed=1
+
+          # Verify raw datasets in data/ are excluded from the built site.
+          if [ -d "_site/data" ]; then
+            echo "::error::_site/data should be excluded from the published site"
+            failed=1
+          else
+            echo "ok: _site/data is excluded"
+          fi
+
           exit "$failed"
 
       - uses: actions/upload-artifact@v4

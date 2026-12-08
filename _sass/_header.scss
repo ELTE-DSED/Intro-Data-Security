@@ -5,9 +5,9 @@
  */
 .site-header {
     border-top: 0px solid $grey-color-dark;
-	border-bottom: 6px solid $clemson-orange;
+	border-bottom: 6px solid $accent-color;
     min-height: 56px;
-    background-color: $clemson-purple;
+    background-color: $header-color;
     // Positioning context for the mobile navigation icon
     position: relative;
 }
@@ -130,7 +130,7 @@
 
     .page-link {
         color: $header-text-color;
-    background: $clemson-purple;
+        background: $header-color;
         line-height: $base-line-height;
 
         // Gaps between nav items, but not on the first one
