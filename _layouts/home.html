@@ -3,40 +3,54 @@ layout: default
 ---
 
 <div class="home">
+  <div class="home-layout">
+    <h1>{{ site.course_name }} <span class="course-term">/ {{ site.course_semester }} </span></h1>
 
-  <h1>{{ site.course_name }} <span class="course-term">/ {{ site.course_semester }} </span></h1>
+    {% include announcements.html %}
 
-  {% include announcements.html %}
+    <nav class="page-toc" aria-label="On this page">
+      <p class="page-toc-title">On this page</p>
+      <ul class="page-toc-list">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#prerequisites">Prerequisites</a></li>
+        <li><a href="#course-curriculum">Course Curriculum</a></li>
+        <li><a href="#learning-outcomes">Learning Outcomes</a></li>
+        <li><a href="#grading--evaluation">Grading &amp; Evaluation</a></li>
+        <li><a href="#getting-started">Getting Started</a></li>
+        <li><a href="#instructors">Instructors</a></li>
+      </ul>
+    </nav>
 
-  <br />
+    <div class="home-main">
+      <h2 id="overview">Overview</h2>
+      {{ site.course_description | markdownify }}
 
-  <h2>Overview</h2>
-  {{ site.course_description | markdownify }}
+      {{ content }}
 
-  {{ content }}
+      <br>
+      <div class="people-row">
+        {%- if site.data.people.instructors and site.data.people.instructors.size > 0 %}
+        <div class="people-col">
+          <h2 id="instructors">Instructors</h2>
+          <div class="profile-pic-gallary">
+            {% for person in site.data.people.instructors %}
+              {% include person.html person=person %}
+            {% endfor %}
+          </div>
+        </div>
+        {%- endif %}
 
-  <br>
-  <div class="people-row">
-    {%- if site.data.people.instructors and site.data.people.instructors.size > 0 %}
-    <div class="people-col">
-      <h2>Instructors</h2>
-      <div class="profile-pic-gallary">
-        {% for person in site.data.people.instructors %}
-          {% include person.html person=person %}
-        {% endfor %}
+        {%- if site.data.people.teaching_assistants and site.data.people.teaching_assistants.size > 0 %}
+        <div class="people-col">
+          <h2 id="teaching-assistants">Teaching Assistants</h2>
+          <div class="profile-pic-gallary">
+            {% for person in site.data.people.teaching_assistants %}
+              {% include person.html person=person %}
+            {% endfor %}
+          </div>
+        </div>
+        {%- endif %}
       </div>
     </div>
-    {%- endif %}
-
-    {%- if site.data.people.teaching_assistants and site.data.people.teaching_assistants.size > 0 %}
-    <div class="people-col">
-      <h2>Teaching Assistants</h2>
-      <div class="profile-pic-gallary">
-        {% for person in site.data.people.teaching_assistants %}
-          {% include person.html person=person %}
-        {% endfor %}
-      </div>
-    </div>
-    {%- endif %}
   </div>
 </div>

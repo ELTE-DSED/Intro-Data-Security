@@ -432,3 +432,97 @@ table:not(.curriculum):not(.schedule-table) {
     background: #fbfcfd;
   }
 }
+// ---------- Home page "On this page" TOC ----------
+
+.home-layout {
+  display: block;
+}
+
+.page-toc {
+  margin: 0 0 24px;
+  padding: 14px 16px;
+  background: #f8fafc;
+  border: 1px solid $grey-color-light;
+  border-left: 4px solid $accent-color;
+  border-radius: 6px;
+}
+
+.page-toc-title {
+  margin: 0 0 10px;
+  font-size: 0.82em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $primary-color;
+}
+
+.page-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+
+  li {
+    margin: 0;
+    font-size: 0.9em;
+  }
+
+  a {
+    color: $text-color;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+
+    &:hover {
+      color: $primary-color;
+      border-bottom-color: $accent-color;
+    }
+  }
+}
+
+.home-main > h2:first-child {
+  margin-top: 0;
+}
+
+// Float in the right outer margin next to the Overview section on wide screens.
+@media screen and (min-width: 1360px) {
+  .home-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 200px;
+    gap: 0 28px;
+    align-items: start;
+    margin-right: -228px;
+  }
+
+  .home-layout > :not(.page-toc) {
+    grid-column: 1;
+    min-width: 0;
+  }
+
+  .page-toc {
+    grid-column: 2;
+    grid-row: 3;
+    position: sticky;
+    top: 20px;
+    margin: 0;
+  }
+
+  .page-toc-list {
+    display: block;
+
+    li {
+      margin-bottom: 8px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+// When jumping to anchors, keep a little breathing room.
+.home-main h2[id],
+.home-main h3[id] {
+  scroll-margin-top: 20px;
+}
