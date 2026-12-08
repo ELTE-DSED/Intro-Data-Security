@@ -8,7 +8,6 @@
 #    description what the Schedule and the Updates box show
 #    name        row label (Evaluation, Holiday, etc.)
 #    hide_time   omit the clock time from the Schedule
-#    hide_from_announcements  keep it off the home-page Updates box
 #    content     detailed description on the Schedule page
 # ==========================================================
 
@@ -34,7 +33,6 @@
   date: 2027-03-26T10:00:00+01:00
   description: No lab session (Easter break)
   hide_time: true
-  hide_from_announcements: true
 
 - id: end_term_zh
   type: raw_event

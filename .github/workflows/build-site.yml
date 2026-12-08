@@ -50,7 +50,7 @@ jobs:
       - name: Check key pages were generated
         run: |
           missing=0
-          for page in index.html schedule/index.html labs/index.html resources/index.html _css/main.css; do
+          for page in index.html schedule/index.html labs/index.html resources/index.html 404.html _css/main.css; do
             if [ ! -f "_site/$page" ]; then
               echo "::error::Missing expected output: _site/$page"
               missing=1
@@ -101,8 +101,9 @@ jobs:
           fi
 
           # Every Colab link must point at a notebook that exists in the repo.
+          repo_name=$(ruby -ryaml -e 'c = YAML.load_file("_config.yml"); puts c["github_repo"]')
           while read -r url; do
-            path="${url#*Intro-Data-Security/blob/main/}"
+            path="${url#*${repo_name}/blob/main/}"
             if [ ! -f "$path" ]; then
               echo "::error::Colab link points at a missing notebook: $path"
               failed=1

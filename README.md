@@ -73,4 +73,4 @@ The site is served locally at <http://127.0.0.1:4000/Intro-Data-Security/>.
 
 ---
 
-© 2027 ELTE Faculty of Informatics (IK)
+© 2026–2027 ELTE Faculty of Informatics (IK)

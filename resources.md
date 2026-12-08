@@ -14,7 +14,7 @@ All laboratory sessions are delivered as interactive Jupyter notebooks designed 
 2. Open any lab notebook using the **Open in Colab** button on the [Labs]({{ '/labs/' | prepend: site.baseurl }}) page.
 3. Select *Runtime &rarr; Run all* to execute the notebook from start to finish.
 
-Notebooks are pulled directly from the [{{ site.repo_name }}]({{ site.repo_url }}) repository to ensure you are always working with the current version.
+Notebooks are pulled directly from the [{{ site.github_repo }}]({{ site.repo_url }}) repository to ensure you are always working with the current version.
 
 #### Hardware Acceleration (GPU)
 
