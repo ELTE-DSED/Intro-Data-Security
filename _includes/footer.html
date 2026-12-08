@@ -15,10 +15,9 @@
       <div class="footer-col-nav">
         <h4 class="footer-heading">Course</h4>
         <ul>
-          <li><a href="{{ site.baseurl }}/">Overview</a></li>
-          <li><a href="{{ '/schedule/' | prepend: site.baseurl }}">Schedule</a></li>
-          <li><a href="{{ '/labs/' | prepend: site.baseurl }}">Labs</a></li>
-          <li><a href="{{ '/resources/' | prepend: site.baseurl }}">Resources</a></li>
+          {%- for item in site.data.nav.items %}
+          <li><a href="{{ item.url | prepend: site.baseurl }}">{{ item.name }}</a></li>
+          {%- endfor %}
         </ul>
       </div>
 
@@ -59,7 +58,7 @@
     </div>
 
     <div class="footer-bottom">
-      <p>&copy; 2026&ndash;2027 {{ site.schoolname }} &middot; Faculty of Informatics (IK). Course materials licensed under MIT.</p>
+      <p>&copy; 2026&ndash;2027 {{ site.schoolname }} &middot; {{ site.faculty_name }}. Course materials licensed under MIT.</p>
     </div>
 
   </div>

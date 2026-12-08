@@ -13,37 +13,7 @@ Students should be comfortable with:
 
 The curriculum spans 8 core modules across the 14-week practicum. Select any lab topic to jump directly to its technical objectives and launch the notebook on the [**Labs**]({{ '/labs/' | prepend: site.baseurl }}) page:
 
-<div class="table-scroll">
-<table class="curriculum">
-  <caption class="visually-hidden">All {{ site.data.labs | size }} labs, by module</caption>
-  <thead>
-    <tr>
-      <th scope="col">Module</th>
-      <th scope="col">Lab</th>
-      <th scope="col">Topic</th>
-      <th scope="col">Session Date</th>
-    </tr>
-  </thead>
-  <tbody>
-  {%- for module in site.data.modules %}
-    {%- assign module_labs = site.data.labs | where: "module", module.number -%}
-    {%- for lab in module_labs %}
-    <tr>
-      {%- if forloop.first %}
-      <td class="module-cell" rowspan="{{ module_labs | size }}">
-        <strong>Module {{ module.number }}</strong><br>
-        <span class="module-title-sub">{{ module.title }}</span>
-      </td>
-      {%- endif %}
-      <td class="lab-id-cell">{{ lab.id | replace: "lab-", "" | upcase }}</td>
-      <td><a href="{{ '/labs/' | prepend: site.baseurl }}#{{ lab.id }}">{{ lab.title }}</a></td>
-      <td class="lab-date-cell">{{ lab.date | date: site.dateformat }}</td>
-    </tr>
-    {%- endfor %}
-  {%- endfor %}
-  </tbody>
-</table>
-</div>
+{% include curriculum_table.html %}
 
 ## Learning Outcomes
 

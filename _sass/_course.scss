@@ -474,9 +474,14 @@ table:not(.curriculum):not(.schedule-table) {
     text-decoration: none;
     border-bottom: 1px solid transparent;
 
-    &:hover {
+    &:hover,
+    &.is-active {
       color: $primary-color;
       border-bottom-color: $accent-color;
+    }
+
+    &.is-active {
+      font-weight: 600;
     }
   }
 }

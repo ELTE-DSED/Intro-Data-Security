@@ -116,46 +116,7 @@
         color: $header-text-color;
 }
 
-/* Sub Menu */
-
-.site-nav .sub-menu a {
-	display: block;
-	font-weight: normal;
-	height: auto;
-	letter-spacing: 0;
-	line-height: 1.2em;
-	padding: 4px 10px;
-color: $title-color;
-
-}
-
-.site-nav .sub-menu a:hover {
-	color: $clemson-purple;
-}
-.site-nav  .sub-menu {
-	background: #ffffff;
-	border-color: $clemson-purple;
-	min-width: 265px;
-
-	z-index:2147483647;
-}
-.site-nav .sub-menu li.current-menu-item > a {
-	border-left-color: $clemson-purple;
-	border-right-color: $clemson-purple;
-	border-right: 0px;
-
-}
-
-.site-nav li:hover > .sub-menu {
-	display: block;
-}
-
-
-
-.site-nav h1 {
-	position: absolute;
-	left: -999em;
-}
+/* Sub-menu styles removed (navigation is single-level in _data/nav.yml). */
 
 
 .site-nav {
@@ -193,9 +154,12 @@ color: $title-color;
             display: block;
             float: right;
             width: 36px;
-            height: 26px;
+            height: 36px;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
             line-height: 0;
-            padding-top: 10px;
             text-align: center;
 
             > svg {
@@ -213,7 +177,7 @@ color: $title-color;
             display: none;
         }
 
-        &:hover .trigger {
+        &.is-open .trigger {
             display: block;
             padding-bottom: 5px;
         }

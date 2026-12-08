@@ -14,7 +14,7 @@ Renders lab sessions, holidays, and evaluations.
       <span class="schedule-tag">{{ item.name }}</span>
     {%- endif -%}
   {%- else -%}
-    {%- assign lab_num = item.id | remove: "lab-" -%}
+    {%- assign lab_num = item.id | remove: "lab-" | upcase -%}
     <span class="schedule-tag tag-lab">Lab {{ lab_num }}</span>
   {%- endif -%}
 </div>
