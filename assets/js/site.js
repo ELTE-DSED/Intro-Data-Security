@@ -293,52 +293,57 @@
 
 (function () {
   var header = document.querySelector('.site-header');
-  var stickyNav = document.querySelector('.sticky-nav');
+  var spacer = document.querySelector('.site-header-spacer');
   var backToTop = document.querySelector('.back-to-top');
+  var isScrolled = false;
 
-  function setVisible(show) {
-    if (!stickyNav) return;
-    stickyNav.classList.toggle('is-visible', show);
-    stickyNav.setAttribute('aria-hidden', show ? 'false' : 'true');
+  function syncSpacer() {
+    if (header && spacer && !isScrolled) {
+      spacer.style.height = header.offsetHeight + 'px';
+    }
   }
 
-  function updateSticky() {
-    if (header && stickyNav) {
-      setVisible(header.getBoundingClientRect().bottom <= 0);
+  function updateScrollChrome() {
+    var scrollY = window.scrollY || window.pageYOffset;
+
+    if (header) {
+      if (!isScrolled && scrollY > 60) {
+        isScrolled = true;
+        header.classList.add('is-scrolled');
+      } else if (isScrolled && scrollY < 20) {
+        isScrolled = false;
+        header.classList.remove('is-scrolled');
+      }
     }
+
     if (backToTop) {
-      var scrollY = window.scrollY || window.pageYOffset;
       backToTop.classList.toggle('is-visible', scrollY > 300);
     }
   }
 
-  var stickyTicking = false;
-  function onStickyScroll() {
-    if (!stickyTicking) {
-      stickyTicking = true;
+  var ticking = false;
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
       window.requestAnimationFrame(function () {
-        stickyTicking = false;
-        updateSticky();
+        ticking = false;
+        updateScrollChrome();
       });
     }
   }
 
-  window.addEventListener('scroll', onStickyScroll, { passive: true });
-  window.addEventListener('resize', onStickyScroll, { passive: true });
-  updateSticky();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () {
+    syncSpacer();
+    onScroll();
+  }, { passive: true });
+
+  syncSpacer();
+  updateScrollChrome();
 
   if (backToTop) {
     backToTop.addEventListener('click', function () {
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  }
-
-  var searchBtn = stickyNav && stickyNav.querySelector('.sticky-nav-search');
-  var searchInput = document.querySelector('.site-search-input');
-  if (searchBtn && searchInput) {
-    searchBtn.addEventListener('click', function () {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      setTimeout(function () { searchInput.focus(); }, 220);
     });
   }
 })();

@@ -1,7 +1,11 @@
 <ul class="menu">
     {% for item in site.data.nav.items %}
+    {%- assign is_current = false -%}
+    {%- if page.url == item.url or (item.url == "/" and page.url == "/index.html") -%}
+      {%- assign is_current = true -%}
+    {%- endif -%}
     <li>
-        <a class="page-link" href="{{ item.url | prepend: site.baseurl }}">
+        <a class="page-link{% if is_current %} is-current{% endif %}" href="{{ item.url | prepend: site.baseurl }}"{% if is_current %} aria-current="page"{% endif %}>
             <i class="{{ item.icon_class }}"></i> {{ item.name }}
         </a>
     </li>
