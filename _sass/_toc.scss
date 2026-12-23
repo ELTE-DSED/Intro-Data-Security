@@ -6,50 +6,56 @@
 
 .page-toc {
   margin: 0 0 24px;
-  padding: 14px 16px;
-  background: #f8fafc;
-  border: 1px solid $grey-color-light;
-  border-left: 4px solid $accent-color;
-  border-radius: 6px;
+  padding: 4px 0;
+  background: transparent;
+  border: none;
 }
 
 .page-toc-title {
-  margin: 0 0 10px;
+  margin: 0 0 10px 14px;
   font-size: 0.78em;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: $primary-color;
+  color: $grey-color;
 }
 
 .page-toc-list {
   list-style: none;
-  margin: 0;
+  margin: 0 0 0 2px;
   padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 14px;
+  display: block;
+  border-left: 2px solid $grey-color-light;
 
   li {
-    margin: 0;
+    margin: 0 0 2px;
     font-size: 0.88em;
     line-height: 1.4;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
   }
 
   a {
+    display: block;
+    padding: 4px 0 4px 12px;
+    margin-left: -2px;
     color: $grey-color-dark;
     text-decoration: none;
-    border-bottom: 1px solid transparent;
+    border-left: 2px solid transparent;
     transition: color 0.15s ease, border-color 0.15s ease;
 
-    &:hover,
-    &.is-active {
+    &:hover {
       color: $primary-color;
-      border-bottom-color: $title-color;
+      border-left-color: $grey-color;
+      text-decoration: none;
     }
 
     &.is-active {
+      color: $primary-color;
       font-weight: 600;
+      border-left-color: $title-color;
     }
   }
 }
@@ -80,50 +86,6 @@
     max-height: calc(100vh - 92px);
     overflow-y: auto;
     margin: 0;
-    padding: 4px 0;
-    background: transparent;
-    border: none;
-    border-radius: 0;
-  }
-
-  .page-toc-title {
-    margin: 0 0 10px 14px;
-    color: $grey-color;
-  }
-
-  .page-toc-list {
-    display: block;
-    border-left: 2px solid $grey-color-light;
-    margin-left: 2px;
-
-    li {
-      margin-bottom: 2px;
-
-      &:last-child {
-        margin-bottom: 0;
-      }
-    }
-
-    a {
-      display: block;
-      padding: 4px 0 4px 12px;
-      margin-left: -2px;
-      border-bottom: none;
-      border-left: 2px solid transparent;
-      color: $grey-color-dark;
-
-      &:hover {
-        color: $primary-color;
-        border-left-color: $grey-color;
-        text-decoration: none;
-      }
-
-      &.is-active {
-        color: $primary-color;
-        font-weight: 600;
-        border-left-color: $title-color;
-      }
-    }
   }
 }
 
