@@ -2,9 +2,19 @@
   var nav = document.querySelector('.site-nav');
   var btn = nav && nav.querySelector('.menu-icon');
   if (nav && btn) {
+    function closeNav() {
+      nav.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
     btn.addEventListener('click', function () {
       var open = nav.classList.toggle('is-open');
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', function (e) {
+      if (nav.classList.contains('is-open') && !nav.contains(e.target)) closeNav();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) closeNav();
     });
   }
 
@@ -126,12 +136,11 @@
 
   function highlight(text, tokens) {
     var safe = escapeHtml(text);
-    tokens.forEach(function (tok) {
-      if (!tok) return;
-      var escaped = tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      safe = safe.replace(new RegExp('(' + escaped + ')', 'gi'), '<mark>$1</mark>');
-    });
-    return safe;
+    var escaped = tokens
+      .filter(Boolean)
+      .map(function (tok) { return tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
+    if (!escaped.length) return safe;
+    return safe.replace(new RegExp('(' + escaped.join('|') + ')', 'gi'), '<mark>$1</mark>');
   }
 
   function makeSnippet(text, tokens) {
@@ -342,8 +351,9 @@
   updateScrollChrome();
 
   if (backToTop) {
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     backToTop.addEventListener('click', function () {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
     });
   }
 })();

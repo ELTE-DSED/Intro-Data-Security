@@ -9,8 +9,7 @@ layout: null
       "type": "Module",
       "title": {{ "Module " | append: module.number | append: ": " | append: module.title | jsonify }},
       "url": {{ "/labs/#module-" | append: module.number | prepend: site.baseurl | jsonify }},
-      "text": {{ module.overview | strip_html | normalize_whitespace | jsonify }},
-      "meta": ""
+      "text": {{ module.overview | strip_html | normalize_whitespace | jsonify }}
     }
   {%- endfor -%}
   {%- for lab in site.data.labs -%}
@@ -20,7 +19,6 @@ layout: null
       "title": {{ lab.title | jsonify }},
       "url": {{ "/labs/#" | append: lab.id | prepend: site.baseurl | jsonify }},
       "text": {{ lab.summary | strip_html | normalize_whitespace | jsonify }},
-      "meta": {{ lab.date | date: site.dateformat | prepend: "Module " | replace_first: "Module ", "" | jsonify }},
       "date": {{ lab.date | date: site.dateformat | jsonify }},
       "module": {{ "Module " | append: lab.module | jsonify }}
     }
