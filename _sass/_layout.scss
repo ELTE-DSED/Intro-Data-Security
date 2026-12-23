@@ -6,72 +6,61 @@
 .site-footer {
     border-top: 1px solid $grey-color-light;
     background-color: #fafbfc;
+    color: #525a64;
     padding: 24px 0 18px;
     margin-top: 48px;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 400;
-    color: #424a53;
 }
 
-.footer-grid {
+.footer-top {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 16px 24px;
-    margin-bottom: 16px;
+    gap: 12px 24px;
+    margin-bottom: 14px;
 }
 
-.footer-col-main {
+.footer-meta {
     flex: 1 1 320px;
-
-    .footer-course-title {
-        font-size: 15px;
-        font-weight: 600;
-        color: $primary-color;
-        margin-bottom: 4px;
-    }
-
-    .footer-term {
-        font-size: 13px;
-        font-weight: 600;
-        color: $title-color;
-    }
-
-    .footer-address {
-        font-size: 12.5px;
-        line-height: 1.5;
-        color: #525a64;
-        margin-bottom: 0;
-    }
 }
 
-.footer-col-icons {
+.footer-course-title {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: $primary-color;
+    margin: 0 0 3px;
+}
+
+.footer-term {
+    font-weight: 400;
+    color: $grey-color;
+}
+
+.footer-address {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #525a64;
+    margin: 0;
+}
+
+.footer-icons {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 16px;
     flex: 0 0 auto;
 
     a {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        background: #fff;
-        border: 1px solid $grey-color-light;
-        color: $primary-color;
-        font-size: 15px;
+        color: #525a64;
+        font-size: 17px;
+        line-height: 1;
         text-decoration: none;
-        transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+        transition: color 0.15s ease;
 
         &:hover {
-            background: $primary-color;
-            border-color: $primary-color;
-            color: #fff;
+            color: $primary-color;
             text-decoration: none;
-            transform: translateY(-1px);
         }
     }
 }
@@ -79,22 +68,11 @@
 .footer-bottom {
     border-top: 1px solid $grey-color-light;
     padding-top: 12px;
-    font-size: 12.5px;
-    color: #525a64;
+    font-size: 12px;
+    color: #6a737d;
 
     p {
         margin: 0;
-    }
-
-    a {
-        color: #424a53;
-        text-decoration: none;
-        transition: color 0.15s ease;
-
-        &:hover {
-            color: $primary-color;
-            text-decoration: underline;
-        }
     }
 }
 

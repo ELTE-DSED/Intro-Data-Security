@@ -2,16 +2,16 @@
 
   <div class="wrapper">
 
-    <div class="footer-grid">
+    <div class="footer-top">
 
-      <div class="footer-col-main">
-        <h3 class="footer-course-title">{{ site.course_name }} <span class="footer-term">&middot; {{ site.course_semester }}</span></h3>
+      <div class="footer-meta">
+        <p class="footer-course-title">{{ site.course_name }} <span class="footer-term">/ {{ site.course_semester }}</span></p>
         {%- if site.address %}
-        <p class="footer-address">{{ site.address | newline_to_br }}</p>
+        <p class="footer-address">{{ site.address | strip | newline_to_br | replace: '<br />', ' &middot; ' }}</p>
         {%- endif %}
       </div>
 
-      <div class="footer-col-icons" aria-label="External links">
+      <div class="footer-icons" aria-label="External links">
         {%- if site.faculty_url %}
         <a href="{{ site.faculty_url }}" target="_blank" rel="noopener" aria-label="{{ site.faculty_name | default: 'Faculty of Informatics' }}" title="{{ site.faculty_name | default: 'Faculty of Informatics' }}">
           <i class="fas fa-university" aria-hidden="true"></i>
