@@ -15,6 +15,9 @@
     </div>
 
     {% include footer.html %}
+    <button type="button" class="back-to-top" aria-label="Back to top" title="Back to top">
+      <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
     <script src="{{ '/assets/js/site.js' | prepend: site.baseurl }}?v={{ site.time | date: '%s' }}" defer></script>
   </body>
 

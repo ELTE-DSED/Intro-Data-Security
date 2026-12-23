@@ -130,3 +130,51 @@
     }
   }
 }
+
+// ==========================================================
+//  Floating Back to top button (bottom-left on scroll)
+// ==========================================================
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 350;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(5, 56, 107, 0.2);
+  border-radius: 50%;
+  background: $primary-color;
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(5, 56, 107, 0.25);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.15s ease;
+
+  &.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  &:hover {
+    background: $title-color;
+    transform: translateY(-2px);
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .back-to-top {
+    right: 16px;
+    bottom: 16px;
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+  }
+}
