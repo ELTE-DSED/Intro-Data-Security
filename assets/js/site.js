@@ -90,3 +90,203 @@
 
   updateActive();
 })();
+
+(function () {
+  var root = document.querySelector('.site-search');
+  if (!root) return;
+
+  var input = root.querySelector('.site-search-input');
+  var clearBtn = root.querySelector('.site-search-clear');
+  var panel = root.querySelector('.site-search-results');
+  var searchUrl = root.getAttribute('data-search-url');
+  if (!input || !panel || !searchUrl) return;
+
+  var index = null;
+  var loading = null;
+  var selectedIdx = -1;
+
+  function loadIndex() {
+    if (index) return Promise.resolve(index);
+    if (!loading) {
+      loading = fetch(searchUrl)
+        .then(function (r) { return r.json(); })
+        .then(function (data) { index = Array.isArray(data) ? data : []; return index; })
+        .catch(function () { index = []; return index; });
+    }
+    return loading;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function highlight(text, tokens) {
+    var safe = escapeHtml(text);
+    tokens.forEach(function (tok) {
+      if (!tok) return;
+      var escaped = tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      safe = safe.replace(new RegExp('(' + escaped + ')', 'gi'), '<mark>$1</mark>');
+    });
+    return safe;
+  }
+
+  function makeSnippet(text, tokens) {
+    if (!text) return '';
+    var lower = text.toLowerCase();
+    var pos = -1;
+    for (var i = 0; i < tokens.length; i++) {
+      var idx = lower.indexOf(tokens[i]);
+      if (idx !== -1 && (pos === -1 || idx < pos)) pos = idx;
+    }
+    if (pos === -1 || text.length <= 140) {
+      return text.slice(0, 140) + (text.length > 140 ? '…' : '');
+    }
+    var start = Math.max(0, pos - 40);
+    var slice = text.slice(start, start + 140);
+    return (start > 0 ? '…' : '') + slice + (start + 140 < text.length ? '…' : '');
+  }
+
+  function search(query) {
+    var tokens = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (!tokens.length) return [];
+
+    var scored = [];
+    (index || []).forEach(function (doc) {
+      var title = (doc.title || '').toLowerCase();
+      var text = (doc.text || '').toLowerCase();
+      var type = (doc.type || '').toLowerCase();
+      var date = (doc.date || '').toLowerCase();
+      var mod = (doc.module || '').toLowerCase();
+      var hay = title + ' ' + text + ' ' + type + ' ' + date + ' ' + mod;
+
+      for (var i = 0; i < tokens.length; i++) {
+        if (hay.indexOf(tokens[i]) === -1) return;
+      }
+
+      var score = 0;
+      tokens.forEach(function (t) {
+        if (title.indexOf(t) !== -1) score += 10;
+        if (title.indexOf(t) === 0) score += 5;
+        if (type.indexOf(t) !== -1 || mod.indexOf(t) !== -1) score += 4;
+        if (date.indexOf(t) !== -1) score += 3;
+        if (text.indexOf(t) !== -1) score += 1;
+      });
+      if (doc.type === 'Lab') score += 2;
+      if (doc.type === 'Module') score += 1;
+
+      scored.push({ doc: doc, score: score });
+    });
+
+    scored.sort(function (a, b) { return b.score - a.score; });
+    return scored.slice(0, 8).map(function (s) { return s.doc; });
+  }
+
+  function closePanel() {
+    panel.hidden = true;
+    selectedIdx = -1;
+  }
+
+  function updateSelection() {
+    var links = panel.querySelectorAll('.site-search-item a');
+    links.forEach(function (a, i) {
+      a.classList.toggle('is-selected', i === selectedIdx);
+      if (i === selectedIdx) a.scrollIntoView({ block: 'nearest' });
+    });
+  }
+
+  function render(query) {
+    var q = query.trim();
+    root.classList.toggle('has-query', q.length > 0);
+    if (!q) {
+      closePanel();
+      return;
+    }
+
+    var tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
+    var results = search(q);
+    selectedIdx = -1;
+
+    if (!results.length) {
+      panel.innerHTML = '<div class="site-search-empty">No matches for &ldquo;' + escapeHtml(q) + '&rdquo;</div>';
+      panel.hidden = false;
+      return;
+    }
+
+    var html = '<ul class="site-search-list">';
+    results.forEach(function (doc) {
+      var badgeSlug = (doc.type || 'page').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      var snippet = makeSnippet(doc.text || '', tokens);
+      html += '<li class="site-search-item">' +
+        '<a href="' + escapeHtml(doc.url) + '">' +
+          '<div class="site-search-item-head">' +
+            '<span class="site-search-badge badge-' + badgeSlug + '">' + escapeHtml(doc.type || 'Page') + '</span>' +
+            '<span class="site-search-item-title">' + highlight(doc.title || '', tokens) + '</span>' +
+            (doc.date ? '<span class="site-search-item-meta">' + escapeHtml(doc.date) + '</span>' : '') +
+          '</div>' +
+          (snippet ? '<p class="site-search-item-snippet">' + highlight(snippet, tokens) + '</p>' : '') +
+        '</a>' +
+      '</li>';
+    });
+    html += '</ul>';
+    panel.innerHTML = html;
+    panel.hidden = false;
+  }
+
+  input.addEventListener('focus', function () {
+    loadIndex().then(function () {
+      if (input.value.trim()) render(input.value);
+    });
+  });
+
+  input.addEventListener('input', function () {
+    var val = input.value;
+    loadIndex().then(function () { render(val); });
+  });
+
+  input.addEventListener('keydown', function (e) {
+    var links = panel.querySelectorAll('.site-search-item a');
+    if (e.key === 'Escape') {
+      closePanel();
+      input.blur();
+      return;
+    }
+    if (panel.hidden || !links.length) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      selectedIdx = (selectedIdx + 1) % links.length;
+      updateSelection();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      selectedIdx = (selectedIdx - 1 + links.length) % links.length;
+      updateSelection();
+    } else if (e.key === 'Enter' && selectedIdx >= 0) {
+      e.preventDefault();
+      links[selectedIdx].click();
+    }
+  });
+
+  if (clearBtn) {
+    clearBtn.addEventListener('click', function () {
+      input.value = '';
+      root.classList.remove('has-query');
+      closePanel();
+      input.focus();
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    if (!root.contains(e.target)) closePanel();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+    var tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || (document.activeElement && document.activeElement.isContentEditable)) return;
+    e.preventDefault();
+    input.focus();
+  });
+})();

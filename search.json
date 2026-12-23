@@ -1,0 +1,50 @@
+---
+layout: null
+---
+[
+  {%- assign first = true -%}
+  {%- for module in site.data.modules -%}
+    {%- unless first -%},{%- endunless -%}{%- assign first = false -%}
+    {
+      "type": "Module",
+      "title": {{ "Module " | append: module.number | append: ": " | append: module.title | jsonify }},
+      "url": {{ "/labs/#module-" | append: module.number | prepend: site.baseurl | jsonify }},
+      "text": {{ module.overview | strip_html | normalize_whitespace | jsonify }},
+      "meta": ""
+    }
+  {%- endfor -%}
+  {%- for lab in site.data.labs -%}
+    {%- unless first -%},{%- endunless -%}{%- assign first = false -%}
+    {
+      "type": "Lab",
+      "title": {{ lab.title | jsonify }},
+      "url": {{ "/labs/#" | append: lab.id | prepend: site.baseurl | jsonify }},
+      "text": {{ lab.summary | strip_html | normalize_whitespace | jsonify }},
+      "meta": {{ lab.date | date: site.dateformat | prepend: "Module " | replace_first: "Module ", "" | jsonify }},
+      "date": {{ lab.date | date: site.dateformat | jsonify }},
+      "module": {{ "Module " | append: lab.module | jsonify }}
+    }
+  {%- endfor -%}
+  {%- for event in site.data.events -%}
+    {%- unless first -%},{%- endunless -%}{%- assign first = false -%}
+    {
+      "type": {{ event.name | default: "Event" | jsonify }},
+      "title": {{ event.description | jsonify }},
+      "url": {{ "/schedule/" | prepend: site.baseurl | jsonify }},
+      "text": {{ event.content | default: "" | strip_html | normalize_whitespace | jsonify }},
+      "date": {{ event.date | date: site.dateformat | jsonify }}
+    }
+  {%- endfor -%}
+  {%- for p in site.pages -%}
+    {%- if p.url == "/" or p.url == "/resources/" or p.url == "/schedule/" or p.url == "/labs/" -%}
+      {%- unless first -%},{%- endunless -%}{%- assign first = false -%}
+      {
+        "type": "Page",
+        "title": {{ p.title | default: site.course_name | jsonify }},
+        "url": {{ p.url | prepend: site.baseurl | jsonify }},
+        "text": {{ p.content | markdownify | strip_html | replace: "&amp;", "&" | replace: "&rarr;", "→" | replace: "&ndash;", "–" | replace: "&mdash;", "—" | normalize_whitespace | truncate: 2400 | jsonify }},
+        "date": ""
+      }
+    {%- endif -%}
+  {%- endfor -%}
+]

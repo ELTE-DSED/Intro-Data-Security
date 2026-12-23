@@ -6,19 +6,37 @@
       meaningless table in the accessibility tree of every page. Flexbox does
       the same job with no presentation markup.
       {%- endcomment -%}
-      <div class="header-brand">
-          <div class="header-logo-cell">
-            <a href="{{ site.baseurl }}/" aria-label="{{ site.course_name }}">
-              <img class="site-logo" src="{{ '/assets/images/logo.svg' | prepend: site.baseurl }}" alt="{{ site.schoolname }}">
-            </a>
+      <div class="header-top">
+        <div class="header-brand">
+            <div class="header-logo-cell">
+              <a href="{{ site.baseurl }}/" aria-label="{{ site.course_name }}">
+                <img class="site-logo" src="{{ '/assets/images/logo.svg' | prepend: site.baseurl }}" alt="{{ site.schoolname }}">
+              </a>
+            </div>
+            <div class="header-title-cell">
+              <a class="schoolname" href="{{ site.schoolurl }}" target="_blank" rel="noopener">{{ site.schoolname }}</a>
+              <br/>
+              <span class="site-title"><a href="{{ site.baseurl }}/" title="{{ site.course_name }} / {{ site.course_semester }} - {{ site.schoolname }}"><b>{{ site.course_name }}</b></a></span>
+              <br/>
+              <span class="coursesemester">{{ site.course_semester }}</span>
+            </div>
+        </div>
+
+        <div class="site-search" data-search-url="{{ '/search.json' | prepend: site.baseurl }}">
+          <div class="site-search-box">
+            <i class="fas fa-search site-search-icon" aria-hidden="true"></i>
+            <input type="search"
+                   class="site-search-input"
+                   placeholder="Search labs, topics..."
+                   aria-label="Search course site"
+                   aria-autocomplete="list"
+                   aria-controls="site-search-results"
+                   autocomplete="off">
+            <kbd class="site-search-kbd" aria-hidden="true">/</kbd>
+            <button type="button" class="site-search-clear" aria-label="Clear search">&times;</button>
           </div>
-          <div class="header-title-cell">
-            <a class="schoolname" href="{{ site.schoolurl }}" target="_blank" rel="noopener">{{ site.schoolname }}</a>
-            <br/>
-            <span class="site-title"><a href="{{ site.baseurl }}/" title="{{ site.course_name }} / {{ site.course_semester }} - {{ site.schoolname }}"><b>{{ site.course_name }}</b></a></span>
-            <br/>
-            <span class="coursesemester">{{ site.course_semester }}</span>
-          </div>
+          <div id="site-search-results" class="site-search-results" role="region" aria-label="Search results" hidden></div>
+        </div>
       </div>
 
     <nav class="site-nav" aria-label="Main Navigation">
