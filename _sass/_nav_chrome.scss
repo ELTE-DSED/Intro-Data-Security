@@ -59,8 +59,49 @@
     transition: max-height 0.22s ease, opacity 0.18s ease, margin 0.22s ease;
   }
 
-  .site-nav .menu > li > a.is-current {
-    border-bottom: 2px solid $accent-color;
+  .site-nav {
+    float: none;
+    line-height: 1;
+
+    ul {
+      float: none;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .menu > li {
+      height: auto;
+      margin: 0;
+      padding: 0;
+      border-bottom: none;
+    }
+  }
+
+  .site-nav .page-link {
+    margin-left: 0;
+    background: transparent;
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+    color: rgba(255, 255, 255, 0.82);
+    transition: color 0.15s ease, border-color 0.15s ease;
+
+    i {
+      font-size: 13px;
+      margin-right: 4px;
+      vertical-align: -1px;
+    }
+
+    &:hover {
+      color: #fff;
+      border-bottom-color: rgba(255, 255, 255, 0.45);
+      text-decoration: none;
+    }
+
+    &.is-current {
+      color: #fff;
+      border-bottom-color: #fff;
+    }
   }
 }
 
@@ -101,12 +142,7 @@
       }
     }
 
-    .header-top {
-      display: contents;
-    }
-
     .header-brand {
-      order: 1;
       min-width: 0;
       flex: 0 1 auto;
     }
@@ -123,51 +159,21 @@
       max-width: 280px;
     }
 
-    .site-nav {
-      order: 2;
-      float: none;
-      line-height: 1;
-      margin-left: auto;
+    .header-controls {
+      margin-top: 0;
+      padding-bottom: 0;
+      gap: 16px;
       flex: 0 0 auto;
+    }
 
+    .site-nav {
       ul {
-        float: none;
-        display: flex;
-        align-items: center;
-        gap: 4px;
-      }
-
-      .menu > li {
-        height: auto;
-        margin: 0;
-        padding: 0;
-        border-bottom: none;
+        gap: 16px;
       }
 
       .page-link {
-        margin-left: 0;
-        padding: 6px 9px;
-        border-radius: 5px;
-        background: transparent;
         font-size: 12.5px;
-        transition: background-color 0.15s ease;
-
-        &:hover {
-          background: rgba(255, 255, 255, 0.14);
-          text-decoration: none;
-        }
-
-        &.is-current {
-          border-bottom: none;
-          background: rgba(92, 219, 149, 0.22);
-        }
       }
-    }
-
-    .site-search {
-      order: 3;
-      flex: 0 0 185px;
-      width: 185px;
     }
 
     .site-search-input {

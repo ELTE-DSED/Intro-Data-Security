@@ -1,16 +1,18 @@
 @use "variables" as *;
 
-.header-top {
+.header-controls {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 20px;
+  margin-top: 8px;
+  padding-bottom: 10px;
 }
 
 .site-search {
   position: relative;
-  flex: 0 1 260px;
-  width: 260px;
+  flex: 0 0 210px;
+  width: 210px;
   z-index: 200;
 }
 
@@ -31,10 +33,10 @@
 .site-search-input {
   width: 100%;
   box-sizing: border-box;
-  height: 36px;
-  padding: 6px 34px 6px 32px;
+  height: 32px;
+  padding: 5px 32px 5px 30px;
   font-family: $base-font-family;
-  font-size: 13.5px;
+  font-size: 13px;
   color: #fff;
   background: rgba(255, 255, 255, 0.14);
   border: 1px solid rgba(255, 255, 255, 0.24);
@@ -227,17 +229,48 @@
   text-align: center;
 }
 
+@media screen and (min-width: 781px) {
+  .site-header:not(.is-scrolled) .site-search {
+    position: absolute;
+    top: 26px;
+    right: 30px;
+    width: 260px;
+  }
+
+  .site-header:not(.is-scrolled) .site-search-input {
+    height: 36px;
+    font-size: 13.5px;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .site-header.is-scrolled .site-search {
+    position: absolute;
+    right: -140px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 155px;
+  }
+}
+
+@media screen and (min-width: 1400px) {
+  .site-header.is-scrolled .site-search {
+    right: -195px;
+    width: 205px;
+  }
+}
+
 @media screen and (max-width: 780px) {
-  .header-top {
+  .header-controls {
     flex-direction: column;
     align-items: stretch;
-    gap: 12px;
+    gap: 10px;
+    margin-top: 10px;
   }
 
   .site-search {
     flex: 1 1 auto;
     width: 100%;
-    margin-bottom: 4px;
   }
 
   .site-search-kbd {
