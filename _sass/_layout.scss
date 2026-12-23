@@ -7,7 +7,7 @@
     border-top: 1px solid $grey-color-light;
     background-color: #fafbfc;
     color: #525a64;
-    padding: 24px 0 18px;
+    padding: 22px 0;
     margin-top: 48px;
     font-size: 13px;
     font-weight: 400;
@@ -18,8 +18,7 @@
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 12px 24px;
-    margin-bottom: 14px;
+    gap: 14px 24px;
 }
 
 .footer-meta {
@@ -30,7 +29,7 @@
     font-size: 14.5px;
     font-weight: 600;
     color: $primary-color;
-    margin: 0 0 3px;
+    margin: 0 0 4px;
 }
 
 .footer-term {
@@ -45,11 +44,18 @@
     margin: 0;
 }
 
+.footer-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    flex: 0 0 auto;
+}
+
 .footer-icons {
     display: flex;
     align-items: center;
     gap: 16px;
-    flex: 0 0 auto;
 
     a {
         color: #525a64;
@@ -65,14 +71,16 @@
     }
 }
 
-.footer-bottom {
-    border-top: 1px solid $grey-color-light;
-    padding-top: 12px;
+.footer-copy {
+    margin: 0;
     font-size: 12px;
     color: #6a737d;
+    white-space: nowrap;
+}
 
-    p {
-        margin: 0;
+@media screen and (max-width: 600px) {
+    .footer-right {
+        align-items: flex-start;
     }
 }
 
