@@ -29,6 +29,7 @@ __pycache__/
 .ipynb_checkpoints/
 .coverage
 data/
+models/
 
 # ---------- Virtual environments ----------
 .venv/

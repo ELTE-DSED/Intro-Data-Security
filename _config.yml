@@ -77,7 +77,9 @@ collections:
 # GitHub (and are opened via Colab), so there is no need to copy them into
 # the built site.
 exclude:
+  - .venv
   - data
+  - models
   - modules
   - .github
   - Gemfile
