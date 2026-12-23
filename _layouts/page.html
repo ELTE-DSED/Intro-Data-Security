@@ -1,6 +1,24 @@
 ---
 layout: default
 ---
+{% if page.toc %}
+<div class="post home-layout">
+
+  <header class="post-header">
+    <h1 class="post-title">{{ page.title }}</h1>
+  </header>
+
+  <nav class="page-toc" aria-label="On this page">
+    <p class="page-toc-title">On this page</p>
+    <ul class="page-toc-list" data-auto-toc="true"></ul>
+  </nav>
+
+  <article class="post-content home-main">
+    {{ content }}
+  </article>
+
+</div>
+{% else %}
 <div class="post">
 
   <header class="post-header">
@@ -12,3 +30,4 @@ layout: default
   </article>
 
 </div>
+{% endif %}

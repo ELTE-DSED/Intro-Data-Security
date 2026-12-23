@@ -2,6 +2,7 @@
 layout: page
 title: Resources
 permalink: /resources/
+toc: true
 ---
 
 ## Compute & Environment Setup

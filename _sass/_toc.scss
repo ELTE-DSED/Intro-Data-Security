@@ -15,9 +15,9 @@
 
 .page-toc-title {
   margin: 0 0 10px;
-  font-size: 0.82em;
+  font-size: 0.78em;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: $primary-color;
 }
@@ -32,18 +32,20 @@
 
   li {
     margin: 0;
-    font-size: 0.9em;
+    font-size: 0.88em;
+    line-height: 1.4;
   }
 
   a {
-    color: $text-color;
+    color: $grey-color-dark;
     text-decoration: none;
     border-bottom: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
 
     &:hover,
     &.is-active {
       color: $primary-color;
-      border-bottom-color: $accent-color;
+      border-bottom-color: $title-color;
     }
 
     &.is-active {
@@ -56,14 +58,13 @@
   margin-top: 0;
 }
 
-// Float in the right outer margin next to the main section on wide screens.
-@media screen and (min-width: 1360px) {
+// Sticky right-hand sidebar TOC on desktop screens (1120px+).
+@media screen and (min-width: 1120px) {
   .home-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 200px;
-    gap: 0 28px;
+    grid-template-columns: minmax(0, 1fr) 210px;
+    gap: 0 32px;
     align-items: start;
-    margin-right: -228px;
   }
 
   .home-layout > :not(.page-toc) {
@@ -73,27 +74,71 @@
 
   .page-toc {
     grid-column: 2;
-    grid-row: 3;
+    grid-row: 1 / span 6;
     position: sticky;
-    top: 20px;
+    top: 28px;
+    max-height: calc(100vh - 56px);
+    overflow-y: auto;
     margin: 0;
+    padding: 4px 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+  }
+
+  .page-toc-title {
+    margin: 0 0 10px 14px;
+    color: $grey-color;
   }
 
   .page-toc-list {
     display: block;
+    border-left: 2px solid $grey-color-light;
+    margin-left: 2px;
 
     li {
-      margin-bottom: 8px;
+      margin-bottom: 2px;
 
       &:last-child {
         margin-bottom: 0;
       }
     }
+
+    a {
+      display: block;
+      padding: 4px 0 4px 12px;
+      margin-left: -2px;
+      border-bottom: none;
+      border-left: 2px solid transparent;
+      color: $grey-color-dark;
+
+      &:hover {
+        color: $primary-color;
+        border-left-color: $grey-color;
+        text-decoration: none;
+      }
+
+      &.is-active {
+        color: $primary-color;
+        font-weight: 600;
+        border-left-color: $title-color;
+      }
+    }
+  }
+}
+
+// On wide monitors (1440px+), float the TOC into the right outer margin so
+// the main reading column keeps its full width aligned with the header.
+@media screen and (min-width: 1440px) {
+  .home-layout {
+    margin-right: -242px;
   }
 }
 
 // Keep breathing room when jumping to section anchors.
 .home-main h2[id],
-.home-main h3[id] {
-  scroll-margin-top: 20px;
+.home-main h3[id],
+.post-content h2[id],
+.post-content h3[id] {
+  scroll-margin-top: 24px;
 }
