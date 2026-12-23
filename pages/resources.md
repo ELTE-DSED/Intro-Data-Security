@@ -3,6 +3,7 @@ layout: page
 title: Resources
 permalink: /resources/
 toc: true
+math: true
 ---
 
 ## Compute & Environment Setup
