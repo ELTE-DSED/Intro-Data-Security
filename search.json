@@ -1,0 +1,166 @@
+[{
+      "type": "Module",
+      "title": "Module 1: Foundations",
+      "url": "/Intro-Data-Security/labs/#module-1",
+      "text": "Foundational principles of deep neural network (DNN) training, loss landscapes, and establishing robust model baselines in PyTorch."
+    },{
+      "type": "Module",
+      "title": "Module 2: Input Manipulation",
+      "url": "/Intro-Data-Security/labs/#module-2",
+      "text": "Evasion attacks at inference time (FGSM, PGD) evaluated using bare-metal PyTorch hooks and benchmarked with Foolbox and the Adversarial Robustness Toolbox (ART)."
+    },{
+      "type": "Module",
+      "title": "Module 3: Poisoning & Supply Chain",
+      "url": "/Intro-Data-Security/labs/#module-3",
+      "text": "Manipulating training datasets and pre-trained checkpoints through label flipping, clean-label backdoors, and model trojans, alongside certified detection methods."
+    },{
+      "type": "Module",
+      "title": "Module 4: Availability & Resource Exhaustion",
+      "url": "/Intro-Data-Security/labs/#module-4",
+      "text": "Sponge attacks and latency inflation designed to exhaust computational and energy resources in deployed edge and cloud models, paired with saturation defenses."
+    },{
+      "type": "Module",
+      "title": "Module 5: Confidentiality & Privacy Auditing",
+      "url": "/Intro-Data-Security/labs/#module-5",
+      "text": "Auditing training data leakage via Membership Inference Attacks (MIA) using ART, as well as model inversion and feature reconstruction threats under GDPR constraints."
+    },{
+      "type": "Module",
+      "title": "Module 6: Synthetic Data Generation",
+      "url": "/Intro-Data-Security/labs/#module-6",
+      "text": "Privacy-preserving synthetic tabular data generation using Variational Autoencoders (VAEs) and Generative Adversarial Networks (GANs/CTGAN) to share data safely."
+    },{
+      "type": "Module",
+      "title": "Module 7: Provable Defenses",
+      "url": "/Intro-Data-Security/labs/#module-7",
+      "text": "Formal privacy guarantees via Differential Privacy (DP-SGD) with Meta's Opacus library, combined with Federated Learning and adversarial robust training."
+    },{
+      "type": "Module",
+      "title": "Module 8: GenAI & LLM Security",
+      "url": "/Intro-Data-Security/labs/#module-8",
+      "text": "Security risks in Large Language Models and Foundation Models, including indirect prompt injection, automated jailbreaking (GCG), safety alignment auditing, and RAG poisoning."
+    },{
+      "type": "Lab",
+      "title": "DNN Training & Robust Model Baselines",
+      "url": "/Intro-Data-Security/labs/#lab-1",
+      "text": "Train a deep neural network from scratch and measure its clean accuracy as a robust baseline.",
+      "date": "02/09/2027",
+      "module": "Module 1"
+    },{
+      "type": "Lab",
+      "title": "Evasion Attacks (FGSM, PGD & Foolbox)",
+      "url": "/Intro-Data-Security/labs/#lab-2",
+      "text": "Craft adversarial perturbations via bare-metal PyTorch and benchmark multi-step attacks using Foolbox.",
+      "date": "02/16/2027",
+      "module": "Module 2"
+    },{
+      "type": "Lab",
+      "title": "Data Poisoning & Trigger Injection",
+      "url": "/Intro-Data-Security/labs/#lab-3a",
+      "text": "Poison training datasets with clean-label backdoors and observe model failure modes on demand.",
+      "date": "02/23/2027",
+      "module": "Module 3"
+    },{
+      "type": "Lab",
+      "title": "Model Trojans & Certified Defenses",
+      "url": "/Intro-Data-Security/labs/#lab-3b",
+      "text": "Audit pre-trained checkpoints for embedded trojans and apply Neural Cleanse detection filters.",
+      "date": "03/02/2027",
+      "module": "Module 3"
+    },{
+      "type": "Lab",
+      "title": "Sponge Attacks & Energy Exhaustion Defenses",
+      "url": "/Intro-Data-Security/labs/#lab-4",
+      "text": "Measure inference latency inflation and implement input validation and timeout defenses.",
+      "date": "03/09/2027",
+      "module": "Module 4"
+    },{
+      "type": "Lab",
+      "title": "Membership Inference Attacks with ART",
+      "url": "/Intro-Data-Security/labs/#lab-5a",
+      "text": "Audit training data leakage and compute Membership Advantage using Adversarial Robustness Toolbox (ART).",
+      "date": "03/30/2027",
+      "module": "Module 5"
+    },{
+      "type": "Lab",
+      "title": "Model Inversion & Feature Reconstruction",
+      "url": "/Intro-Data-Security/labs/#lab-5b",
+      "text": "Reconstruct private input features from output confidence vectors under black-box threat models.",
+      "date": "04/06/2027",
+      "module": "Module 5"
+    },{
+      "type": "Lab",
+      "title": "Tabular Synthetic Data (VAE, CTGAN)",
+      "url": "/Intro-Data-Security/labs/#lab-6",
+      "text": "Generate privacy-preserving tabular synthetic records using VAEs and conditional GANs for safe sharing.",
+      "date": "04/13/2027",
+      "module": "Module 6"
+    },{
+      "type": "Lab",
+      "title": "Differential Privacy & DP-SGD with Opacus",
+      "url": "/Intro-Data-Security/labs/#lab-7a",
+      "text": "Train models with formal differential privacy guarantees using Meta's Opacus library.",
+      "date": "04/20/2027",
+      "module": "Module 7"
+    },{
+      "type": "Lab",
+      "title": "Federated Learning & Adversarial Training",
+      "url": "/Intro-Data-Security/labs/#lab-7b",
+      "text": "Implement decentralized federated averaging and robust min-max adversarial training.",
+      "date": "04/27/2027",
+      "module": "Module 7"
+    },{
+      "type": "Lab",
+      "title": "LLM Security: Prompt Injection & Jailbreaking",
+      "url": "/Intro-Data-Security/labs/#lab-8",
+      "text": "Red-team foundation models against direct and indirect prompt injection, GCG jailbreaking, and RAG poisoning.",
+      "date": "05/04/2027",
+      "module": "Module 8"
+    },{
+      "type": "Workshop",
+      "title": "Midterm Adversarial Security Clinic",
+      "url": "/Intro-Data-Security/schedule/",
+      "text": "Hands-on collaborative peer auditing clinic, live attack debugging, and practical preparation for Midterm ZH 1.",
+      "date": "03/16/2027"
+    },{
+      "type": "Evaluation",
+      "title": "Midterm Practical Evaluation (ZH 1)",
+      "url": "/Intro-Data-Security/schedule/",
+      "text": "In-class supervised practical evaluation covering Modules 1 through 4 (Foundations, Evasion, Poisoning, and Availability).",
+      "date": "03/23/2027"
+    },{
+      "type": "Holiday",
+      "title": "No lab session (Easter break)",
+      "url": "/Intro-Data-Security/schedule/",
+      "text": "",
+      "date": "03/26/2027"
+    },{
+      "type": "Evaluation",
+      "title": "End-Term Practical Evaluation (ZH 2)",
+      "url": "/Intro-Data-Security/schedule/",
+      "text": "In-class supervised practical evaluation covering Modules 5 through 8 (Confidentiality, Synthetic Data, Provable Defenses, and GenAI Security).",
+      "date": "05/11/2027"
+    },{
+        "type": "Page",
+        "title": "Introduction to Data Security Practicum",
+        "url": "/Intro-Data-Security/",
+        "text": "Prerequisites Students should be comfortable with: Programming: Python and basic PyTorch (tensors, neural network layers, custom training loops, and data loaders). Machine Learning Foundations: Supervised learning, loss functions, optimization via gradient descent, and standard classification metrics. Compute: No dedicated local hardware or GPU is required. All labs run directly in Google Colab. Course Curriculum The curriculum spans 8 core modules across the 14-week practicum. Select any lab topic to jump directly to its technical objectives and launch the notebook on the Labs page: All 11 labs, by module Module Lab Topic Session Date Module 1 Foundations 1 DNN Training & Robust Model Baselines 02/09/2027 Module 2 Input Manipulation 2 Evasion Attacks (FGSM, PGD & Foolbox) 02/16/2027 Module 3 Poisoning & Supply Chain 3A Data Poisoning & Trigger Injection 02/23/2027 3B Model Trojans & Certified Defenses 03/02/2027 Module 4 Availability & Resource Exhaustion 4 Sponge Attacks & Energy Exhaustion Defenses 03/09/2027 Module 5 Confidentiality & Privacy Auditing 5A Membership Inference Attacks with ART 03/30/2027 5B Model Inversion & Feature Reconstruction 04/06/2027 Module 6 Synthetic Data Generation 6 Tabular Synthetic Data (VAE, CTGAN) 04/13/2027 Module 7 Provable Defenses 7A Differential Privacy & DP-SGD with Opacus 04/20/2027 7B Federated Learning & Adversarial Training 04/27/2027 Module 8 GenAI & LLM Security 8 LLM Security: Prompt Injection & Jailbreaking 05/04/2027 Learning Outcomes By the end of this course, students will be able to: Analyze adversarial threat models across both classical deep learning and foundation model lifecycles. Implement & Benchmark adversarial evasion, poisoning, trojans, and prompt injection attacks in PyTorch using industrial toolkits (Foolbox, ART). Audit & Quantify privacy leakage (Membership Inference, Model Inversion) under regulatory frameworks like GDPR. Design & Deploy mathematically certified and empirical defenses, including Differential Privacy (DP-SGD with Opacus), robust adversarial training, and federated learning protocols. Synthesize privacy-preserving tabular datasets using generative models (VAEs, CTGAN) for safe data sharing. Grading & Evaluation Coursework is evaluated continuously throughout the 14-week practicum (Gyakorlati jegy). To ensure independent mastery in an AI-assisted environment, the majority of...",
+        "date": ""
+      },{
+        "type": "Page",
+        "title": "Labs",
+        "url": "/Intro-Data-Security/labs/",
+        "text": "All labs are interactive Jupyter notebooks designed to run directly in Google Colab with no local setup required. Click Open in Colab on any lab to launch the notebook environment and save your progress to Google Drive. For hardware acceleration (T4 GPU) and optional local Python environment setup, consult the Resources page.",
+        "date": ""
+      },{
+        "type": "Page",
+        "title": "Resources",
+        "url": "/Intro-Data-Security/resources/",
+        "text": "Compute & Environment Setup All laboratory sessions are delivered as interactive Jupyter notebooks designed to run directly in Google Colab with zero local installation required. Google Colab (Recommended) Sign in with your Google account. Open any lab notebook using the Open in Colab button on the Labs page. Select Runtime → Run all to execute the notebook from start to finish. Notebooks are pulled directly from the Intro-Data-Security repository to ensure you are always working with the current version. Hardware Acceleration (GPU) Certain laboratories, such as data poisoning, backdoor injection, and federated learning simulations, run substantially faster with hardware acceleration. To enable a GPU in Google Colab: Navigate to Runtime → Change runtime type. Under Hardware accelerator, select T4 GPU and click Save. Standard free Colab quotas provide sufficient daily GPU compute time for all course assignments. Local Python Environment If you prefer working locally, configure a dedicated virtual environment with Python 3.10+ and install the core dependencies: # Create and activate a virtual environment python3 -m venv venv source venv/bin/activate # Core scientific computing and deep learning pip install torch torchvision torchaudio pip install numpy scipy scikit-learn pandas matplotlib seaborn jupyterlab # Security, robustness, privacy, and LLM toolkits pip install adversarial-robustness-toolbox foolbox opacus pip install transformers accelerate Start the Jupyter environment with: jupyter lab Security & Robustness Toolkits The following open-source frameworks provide state-of-the-art implementations of attacks, defenses, verification techniques, and privacy-preserving primitives: Adversarial Robustness Toolbox (ART) (IBM / Linux Foundation) A comprehensive Python library for machine learning security providing defense and evaluation against evasion, poisoning, extraction, and inference across all major ML frameworks (PyTorch, TensorFlow, Scikit-learn, ONNX). Foolbox (Bethge Lab, University of Tübingen) A high-performance Python toolbox that lets you benchmark the adversarial robustness of neural networks with native PyTorch support and standardized $L_p$ perturbation metrics. Opacus (Meta / PyTorch) A high-speed, scalable library for training PyTorch models with Differential Privacy (DP-SGD) with minimal code changes and minimal performance overhead. Sec...",
+        "date": ""
+      },{
+        "type": "Page",
+        "title": "Schedule",
+        "url": "/Intro-Data-Security/schedule/",
+        "text": "If a session is cancelled or moved, an announcement will appear on the home page.",
+        "date": ""
+      }]
