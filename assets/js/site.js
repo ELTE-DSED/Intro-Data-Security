@@ -27,6 +27,68 @@
     wrap.appendChild(tbl);
   });
 
+  // Add one-click Copy buttons to fenced code blocks.
+  function fallbackCopy(text) {
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        resolve();
+      } catch (err) {
+        reject(err);
+      } finally {
+        document.body.removeChild(ta);
+      }
+    });
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () {
+        return fallbackCopy(text);
+      });
+    }
+    return fallbackCopy(text);
+  }
+
+  document.querySelectorAll('.home-main pre, .post-content pre').forEach(function (pre) {
+    var code = pre.querySelector('code');
+    if (!code) return;
+    var container = pre.closest('.highlighter-rouge') || pre;
+    if (container.classList.contains('code-block-wrap')) return;
+
+    var wrap = document.createElement('div');
+    wrap.className = 'code-block-wrap';
+    container.parentNode.insertBefore(wrap, container);
+    wrap.appendChild(container);
+
+    var copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'code-copy-btn';
+    copyBtn.setAttribute('aria-label', 'Copy code to clipboard');
+    copyBtn.innerHTML = '<i class="far fa-copy" aria-hidden="true"></i><span>Copy</span>';
+
+    var timer = null;
+    copyBtn.addEventListener('click', function () {
+      copyText(code.innerText.replace(/\n$/, '')).then(function () {
+        copyBtn.classList.add('is-copied');
+        copyBtn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i><span>Copied</span>';
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(function () {
+          copyBtn.classList.remove('is-copied');
+          copyBtn.innerHTML = '<i class="far fa-copy" aria-hidden="true"></i><span>Copy</span>';
+        }, 1800);
+      });
+    });
+
+    wrap.appendChild(copyBtn);
+  });
+
   // Auto-populate TOC list from h2[id] headings when marked data-auto-toc.
   var autoList = document.querySelector('.page-toc-list[data-auto-toc="true"]');
   if (autoList) {
