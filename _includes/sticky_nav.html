@@ -1,0 +1,24 @@
+<div class="sticky-nav" aria-hidden="true">
+  <div class="wrapper sticky-nav-inner">
+    <a class="sticky-nav-brand" href="{{ site.baseurl }}/" tabindex="-1">
+      <img src="{{ '/assets/images/logo.svg' | prepend: site.baseurl }}" alt="" aria-hidden="true">
+      <span>{{ site.course_name }}</span>
+    </a>
+
+    <nav class="sticky-nav-links" aria-label="Sticky Navigation">
+      {% for item in site.data.nav.items %}
+        {%- assign is_current = false -%}
+        {%- if page.url == item.url or (item.url == "/" and page.url == "/index.html") -%}
+          {%- assign is_current = true -%}
+        {%- endif -%}
+        <a href="{{ item.url | prepend: site.baseurl }}"{% if is_current %} class="is-current" aria-current="page"{% endif %}>
+          <i class="{{ item.icon_class }}" aria-hidden="true"></i>
+          <span>{{ item.name }}</span>
+        </a>
+      {% endfor %}
+      <button type="button" class="sticky-nav-search" aria-label="Search course site" title="Search (/)">
+        <i class="fas fa-search" aria-hidden="true"></i>
+      </button>
+    </nav>
+  </div>
+</div>

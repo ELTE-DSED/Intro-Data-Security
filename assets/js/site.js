@@ -290,3 +290,42 @@
     input.focus();
   });
 })();
+
+(function () {
+  var header = document.querySelector('.site-header');
+  var stickyNav = document.querySelector('.sticky-nav');
+  if (!header || !stickyNav) return;
+
+  function setVisible(show) {
+    stickyNav.classList.toggle('is-visible', show);
+    stickyNav.setAttribute('aria-hidden', show ? 'false' : 'true');
+  }
+
+  function updateSticky() {
+    setVisible(header.getBoundingClientRect().bottom <= 0);
+  }
+
+  var stickyTicking = false;
+  function onStickyScroll() {
+    if (!stickyTicking) {
+      stickyTicking = true;
+      window.requestAnimationFrame(function () {
+        stickyTicking = false;
+        updateSticky();
+      });
+    }
+  }
+
+  window.addEventListener('scroll', onStickyScroll, { passive: true });
+  window.addEventListener('resize', onStickyScroll, { passive: true });
+  updateSticky();
+
+  var searchBtn = stickyNav.querySelector('.sticky-nav-search');
+  var searchInput = document.querySelector('.site-search-input');
+  if (searchBtn && searchInput) {
+    searchBtn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(function () { searchInput.focus(); }, 220);
+    });
+  }
+})();

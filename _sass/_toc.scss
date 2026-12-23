@@ -76,8 +76,8 @@
     grid-column: 2;
     grid-row: 1 / span 6;
     position: sticky;
-    top: 28px;
-    max-height: calc(100vh - 56px);
+    top: 68px;
+    max-height: calc(100vh - 92px);
     overflow-y: auto;
     margin: 0;
     padding: 4px 0;
@@ -135,10 +135,10 @@
   }
 }
 
-// Keep breathing room when jumping to section anchors.
+// Keep breathing room below the sticky navbar when jumping to section anchors.
 .home-main h2[id],
 .home-main h3[id],
 .post-content h2[id],
 .post-content h3[id] {
-  scroll-margin-top: 24px;
+  scroll-margin-top: 68px;
 }
