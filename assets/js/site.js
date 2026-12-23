@@ -18,6 +18,15 @@
     });
   }
 
+  // Wrap standalone markdown tables so they scroll horizontally on narrow phones.
+  document.querySelectorAll('.home-main table, .post-content table').forEach(function (tbl) {
+    if (tbl.closest('.table-scroll')) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'table-scroll';
+    tbl.parentNode.insertBefore(wrap, tbl);
+    wrap.appendChild(tbl);
+  });
+
   // Auto-populate TOC list from h2[id] headings when marked data-auto-toc.
   var autoList = document.querySelector('.page-toc-list[data-auto-toc="true"]');
   if (autoList) {
